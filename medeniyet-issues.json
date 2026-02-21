@@ -1,0 +1,310 @@
+{
+  "project": "Medeniyet - Blockchain Civilization Strategy Game",
+  "phases": [
+    {
+      "phase": "Phase 2: Testnet Launch",
+      "priority": "critical",
+      "issues": [
+        {
+          "title": "Deploy Smart Contracts to Sepolia Testnet",
+          "type": "backend",
+          "priority": "critical",
+          "labels": ["type:backend", "priority:critical", "component:smart-contracts"],
+          "body": "## Objective\nDeploy all 7 smart contracts to Sepolia testnet and verify on Etherscan.\n\n## Contracts to Deploy\n- [ ] CivToken.sol (ERC20)\n- [ ] LeaderNFT.sol (ERC721)\n- [ ] LandNFT.sol (ERC721)\n- [ ] CommanderNFT.sol (ERC721)\n- [ ] TournamentPool.sol\n- [ ] ScholarshipManager.sol\n- [ ] Staking.sol\n\n## Acceptance Criteria\n- [ ] Deployer wallet configured with Sepolia ETH\n- [ ] Alchemy/Infura RPC endpoint set up\n- [ ] All contracts deployed successfully\n- [ ] Contract addresses saved to config\n- [ ] All contracts verified on Etherscan\n- [ ] Deployment documentation updated\n\n## Prerequisites\n- Sepolia ETH for gas fees\n- Alchemy/Infura API key\n- Etherscan API key\n\n## Commands\n```bash\ncd Smart-Contracts\nnpm run deploy:sepolia\nnpm run verify:sepolia\n```\n\n## Estimated Time\n4 hours",
+          "subtasks": [
+            "Configure deployer wallet with Sepolia ETH",
+            "Set up Alchemy RPC endpoint in .env",
+            "Deploy CivToken contract",
+            "Deploy NFT contracts (Leader, Land, Commander)",
+            "Deploy TournamentPool contract",
+            "Deploy ScholarshipManager contract",
+            "Deploy Staking contract",
+            "Verify all contracts on Etherscan",
+            "Save contract addresses to shared config",
+            "Update Frontend .env with contract addresses"
+          ]
+        },
+        {
+          "title": "Set up Production PostgreSQL Database",
+          "type": "backend",
+          "priority": "critical",
+          "labels": ["type:backend", "priority:critical", "component:database"],
+          "body": "## Objective\nProvision and configure production PostgreSQL database with proper migrations.\n\n## Tasks\n- [ ] Choose managed PostgreSQL provider (AWS RDS, DigitalOcean, Supabase)\n- [ ] Provision database instance (min 2GB RAM, 20GB storage)\n- [ ] Configure security groups and firewall\n- [ ] Set up connection pooling\n- [ ] Run Prisma migrations\n- [ ] Seed initial data\n- [ ] Set up automated backups\n- [ ] Configure monitoring and alerts\n\n## Acceptance Criteria\n- [ ] Database accessible from Backend API\n- [ ] All 14 tables created successfully\n- [ ] Sample data seeded\n- [ ] Backups configured (daily)\n- [ ] Connection tested and stable\n- [ ] Performance metrics baseline established\n\n## Security Checklist\n- [ ] SSL/TLS enabled\n- [ ] Strong password set\n- [ ] Restricted IP whitelist\n- [ ] Regular backup retention (7 days)\n\n## Estimated Time\n3 hours",
+          "subtasks": [
+            "Research and select managed PostgreSQL provider",
+            "Provision database instance (recommend: DigitalOcean Managed DB)",
+            "Configure firewall rules (whitelist Backend API IP)",
+            "Update DATABASE_URL in Backend-API .env",
+            "Run prisma migrate deploy",
+            "Run database seeding script",
+            "Set up automated daily backups",
+            "Test connection from Backend API",
+            "Configure monitoring dashboard"
+          ]
+        },
+        {
+          "title": "Set up Production Redis Cache",
+          "type": "backend",
+          "priority": "high",
+          "labels": ["type:backend", "priority:high", "component:database"],
+          "body": "## Objective\nProvision Redis instance for caching and real-time game state.\n\n## Tasks\n- [ ] Choose Redis provider (AWS ElastiCache, Redis Cloud, Upstash)\n- [ ] Provision Redis instance (min 1GB RAM)\n- [ ] Configure connection URL\n- [ ] Test caching layer\n- [ ] Set up Redis Pub/Sub for game server\n- [ ] Configure TTL policies\n- [ ] Enable persistence\n- [ ] Set up monitoring\n\n## Acceptance Criteria\n- [ ] Redis accessible from Backend API and Game Server\n- [ ] Caching working (1-hour TTL)\n- [ ] Pub/Sub channels tested\n- [ ] Connection pooling configured\n- [ ] Performance benchmarks done\n\n## Configuration\n- Memory: 1GB minimum\n- Persistence: RDB + AOF\n- Eviction policy: allkeys-lru\n\n## Estimated Time\n2 hours",
+          "subtasks": [
+            "Select Redis provider (recommend: Upstash for serverless)",
+            "Provision Redis instance",
+            "Get connection URL and password",
+            "Update REDIS_URL in Backend-API .env",
+            "Update REDIS_URL in Game-Server .env",
+            "Test caching with sample API call",
+            "Test Pub/Sub between game server instances",
+            "Configure max memory and eviction policy",
+            "Set up monitoring dashboard"
+          ]
+        },
+        {
+          "title": "Deploy Backend API to Production",
+          "type": "backend",
+          "priority": "critical",
+          "labels": ["type:backend", "priority:critical", "component:api"],
+          "body": "## Objective\nDeploy Backend API Gateway to production server with PM2.\n\n## Tasks\n- [ ] Build production bundle\n- [ ] Deploy to VPS (AWS EC2, DigitalOcean Droplet, Railway)\n- [ ] Configure environment variables\n- [ ] Set up PM2 process manager\n- [ ] Configure NGINX reverse proxy\n- [ ] Set up SSL certificate (Let's Encrypt)\n- [ ] Configure CORS for frontend domain\n- [ ] Set up logging (Winston + LogRotate)\n- [ ] Configure rate limiting\n\n## Acceptance Criteria\n- [ ] API accessible via HTTPS\n- [ ] All endpoints tested and working\n- [ ] Health check endpoint (/health) responding\n- [ ] PM2 auto-restart on failure\n- [ ] Logs rotating properly\n- [ ] Response time < 200ms for cached queries\n\n## Infrastructure Requirements\n- VPS: 2 vCPU, 4GB RAM minimum\n- OS: Ubuntu 22.04 LTS\n- Domain: api.medeniyet.game\n\n## Estimated Time\n5 hours",
+          "subtasks": [
+            "Provision VPS (recommend: DigitalOcean $24/month droplet)",
+            "Set up Ubuntu 22.04 LTS",
+            "Install Node.js 18, npm, PM2",
+            "Clone repository and install dependencies",
+            "Create .env with production credentials",
+            "Build: npm run build",
+            "Set up PM2 ecosystem config",
+            "Start with PM2: pm2 start ecosystem.config.js",
+            "Install and configure NGINX",
+            "Set up Let's Encrypt SSL certificate",
+            "Configure NGINX reverse proxy (port 3000 → 443)",
+            "Test all API endpoints",
+            "Set up PM2 monitoring: pm2 plus"
+          ]
+        },
+        {
+          "title": "Deploy Game Server to Production",
+          "type": "backend",
+          "priority": "critical",
+          "labels": ["type:backend", "priority:critical", "component:game-server"],
+          "body": "## Objective\nDeploy real-time game server with Socket.io to production.\n\n## Tasks\n- [ ] Build production bundle\n- [ ] Deploy to VPS (separate from Backend API)\n- [ ] Configure environment variables\n- [ ] Set up PM2 with cluster mode\n- [ ] Configure sticky sessions for Socket.io\n- [ ] Set up NGINX with WebSocket support\n- [ ] Enable SSL/TLS\n- [ ] Configure Redis Pub/Sub for multi-instance\n- [ ] Set up load balancing (optional)\n\n## Acceptance Criteria\n- [ ] WebSocket connections stable\n- [ ] Real-time events working\n- [ ] Multiple instances synced via Redis\n- [ ] Reconnection handling tested\n- [ ] Health check endpoint responding\n- [ ] Latency < 100ms\n\n## Infrastructure\n- VPS: 2 vCPU, 4GB RAM minimum\n- Domain: game.medeniyet.game\n- Separate instance recommended for scaling\n\n## Estimated Time\n4 hours",
+          "subtasks": [
+            "Provision separate VPS for Game Server",
+            "Install Node.js 18, npm, PM2",
+            "Clone repository and install dependencies",
+            "Create .env with Redis and DB credentials",
+            "Build: npm run build",
+            "Create PM2 cluster config (4 instances)",
+            "Start with PM2 cluster mode",
+            "Install NGINX with WebSocket support",
+            "Configure NGINX for sticky sessions",
+            "Set up SSL with Let's Encrypt",
+            "Test Socket.io connection from frontend",
+            "Test multi-instance synchronization",
+            "Load test with 100 concurrent connections"
+          ]
+        },
+        {
+          "title": "Deploy Frontend to Vercel",
+          "type": "frontend",
+          "priority": "high",
+          "labels": ["type:frontend", "priority:high", "component:frontend"],
+          "body": "## Objective\nDeploy Next.js 14 frontend dashboard to Vercel with custom domain.\n\n## Tasks\n- [ ] Build production bundle\n- [ ] Create Vercel project\n- [ ] Configure environment variables\n- [ ] Deploy to Vercel\n- [ ] Set up custom domain\n- [ ] Configure DNS\n- [ ] Test Web3 wallet connection\n- [ ] Test all pages and features\n- [ ] Enable analytics\n- [ ] Set up error monitoring (Sentry)\n\n## Acceptance Criteria\n- [ ] Site accessible via HTTPS\n- [ ] All pages loading correctly\n- [ ] Web3 wallet connection working\n- [ ] Contract interactions functional\n- [ ] API calls to Backend successful\n- [ ] Socket.io connection to Game Server working\n- [ ] Mobile responsive\n- [ ] Lighthouse score > 90\n\n## Domain\n- Production: https://medeniyet.game\n- Staging: https://staging.medeniyet.game\n\n## Estimated Time\n2 hours",
+          "subtasks": [
+            "Create Vercel account and project",
+            "Connect GitHub repository",
+            "Configure build settings (Next.js 14)",
+            "Add environment variables in Vercel dashboard",
+            "Deploy to production",
+            "Purchase domain medeniyet.game",
+            "Configure DNS records (A/CNAME)",
+            "Test wallet connection (MetaMask, WalletConnect)",
+            "Test contract read/write operations",
+            "Run Lighthouse audit",
+            "Set up Sentry for error tracking",
+            "Configure analytics (Vercel Analytics)"
+          ]
+        },
+        {
+          "title": "Beta Testing Program Setup",
+          "type": "test",
+          "priority": "high",
+          "labels": ["type:test", "priority:high", "component:testing"],
+          "body": "## Objective\nCreate comprehensive beta testing program with selected community members.\n\n## Tasks\n- [ ] Define beta testing scope and goals\n- [ ] Create beta tester application form\n- [ ] Select 50-100 beta testers\n- [ ] Distribute test CIV tokens (Sepolia)\n- [ ] Mint test NFTs for beta testers\n- [ ] Create feedback collection system\n- [ ] Set up Discord beta-testing channel\n- [ ] Prepare testing documentation\n- [ ] Create bug report template\n- [ ] Set up beta tester rewards program\n\n## Acceptance Criteria\n- [ ] 50+ active beta testers\n- [ ] Feedback collection system working\n- [ ] At least 100 test game sessions\n- [ ] Bug reports being tracked\n- [ ] Daily active user metrics tracked\n\n## Testing Focus Areas\n1. Smart contract interactions\n2. NFT minting and transfers\n3. Staking functionality\n4. Game server stability\n5. UI/UX feedback\n6. Mobile responsiveness\n7. Wallet connection issues\n\n## Estimated Time\n6 hours",
+          "subtasks": [
+            "Create Google Form for beta applications",
+            "Write beta testing guidelines document",
+            "Review applications and select testers",
+            "Create Discord #beta-testing channel",
+            "Mint test CIV tokens for each tester (10,000 CIV)",
+            "Mint test Leader NFTs (1 per tester)",
+            "Create Notion/Airtable for bug tracking",
+            "Write bug report template",
+            "Set up Google Analytics for user behavior",
+            "Create beta reward structure (NFT whitelist, tokens)",
+            "Schedule daily check-ins with testers",
+            "Compile feedback after 2 weeks"
+          ]
+        },
+        {
+          "title": "Security Audit Preparation",
+          "type": "backend",
+          "priority": "high",
+          "labels": ["type:backend", "priority:high", "component:security"],
+          "body": "## Objective\nPrepare codebase for professional security audit before mainnet launch.\n\n## Tasks\n- [ ] Run automated security scanners\n- [ ] Fix high/critical vulnerabilities\n- [ ] Document all contract functions\n- [ ] Prepare audit documentation\n- [ ] Research audit firms (Certik, Trail of Bits, OpenZeppelin)\n- [ ] Get audit quotes\n- [ ] Prepare audit budget\n\n## Security Checks\n- [ ] Smart contract reentrancy protection\n- [ ] Access control verification\n- [ ] Input validation on all endpoints\n- [ ] SQL injection prevention\n- [ ] XSS protection\n- [ ] CSRF tokens\n- [ ] Rate limiting\n- [ ] Private key encryption\n- [ ] Environment variable security\n\n## Tools to Run\n- Slither (smart contract static analysis)\n- MythX (smart contract security)\n- OWASP ZAP (web app security)\n- npm audit (dependency vulnerabilities)\n\n## Estimated Time\n8 hours",
+          "subtasks": [
+            "Run Slither on all smart contracts",
+            "Run MythX security scan",
+            "Fix all critical vulnerabilities found",
+            "Run npm audit on all Node.js projects",
+            "Update vulnerable dependencies",
+            "Run OWASP ZAP on Backend API",
+            "Implement missing security headers",
+            "Review all API endpoints for auth bypass",
+            "Test rate limiting on all endpoints",
+            "Document all contract access controls",
+            "Prepare audit documentation package",
+            "Get quotes from 3 audit firms",
+            "Schedule audit after beta testing"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Phase 1: Foundation - Remaining Tasks",
+      "priority": "high",
+      "issues": [
+        {
+          "title": "Complete Unity Game Client Basic Functionality",
+          "type": "frontend",
+          "priority": "high",
+          "labels": ["type:frontend", "priority:high", "component:unity"],
+          "body": "## Objective\nImplement basic Unity game client functionality for 3D gameplay.\n\n## Current Status\n⏳ Scripts foundation in progress (40%)\n\n## Core Features to Implement\n- [ ] 3D isometric map rendering\n- [ ] Camera controls (zoom, pan, rotate)\n- [ ] Unit selection and movement\n- [ ] Hex grid system\n- [ ] Basic UI panels (stats, actions)\n- [ ] Turn-based game flow\n- [ ] Web3.Unity wallet integration\n- [ ] Socket.io connection to Game Server\n- [ ] Unit animations (idle, walk, attack)\n- [ ] Fog of war system\n\n## Acceptance Criteria\n- [ ] Map loads with terrain tiles\n- [ ] Units can be selected and moved\n- [ ] Turn system works correctly\n- [ ] Wallet connects in Unity WebGL\n- [ ] Real-time updates from server work\n- [ ] FPS > 30 on WebGL build\n\n## Technical Requirements\n- Unity 2022.3 LTS\n- Universal Render Pipeline (URP)\n- Web3.Unity SDK\n- Socket.IO Unity client\n\n## Estimated Time\n40 hours (1 week)",
+          "subtasks": [
+            "Set up Unity project with URP",
+            "Implement hex grid system",
+            "Create terrain tile prefabs",
+            "Implement isometric camera controller",
+            "Create unit prefabs (warriors, settlers, etc)",
+            "Implement unit selection system",
+            "Implement unit movement with pathfinding",
+            "Create turn-based game flow manager",
+            "Integrate Web3.Unity SDK",
+            "Implement wallet connection UI",
+            "Integrate Socket.IO client",
+            "Test real-time synchronization",
+            "Create basic UI panels",
+            "Implement fog of war",
+            "Build WebGL version and test performance"
+          ]
+        },
+        {
+          "title": "Complete API Documentation with OpenAPI/Swagger",
+          "type": "backend",
+          "priority": "medium",
+          "labels": ["type:backend", "priority:medium", "component:api"],
+          "body": "## Objective\nCreate comprehensive API documentation using OpenAPI/Swagger.\n\n## Tasks\n- [ ] Set up Swagger UI\n- [ ] Document all endpoints\n- [ ] Add request/response schemas\n- [ ] Add authentication examples\n- [ ] Add error response codes\n- [ ] Create Postman collection\n- [ ] Write integration guide\n- [ ] Add code examples (JavaScript, Python)\n\n## Endpoints to Document\n- `/api/v1/users` (4 endpoints)\n- `/api/v1/nfts` (5 endpoints)\n- `/api/v1/tournaments` (6 endpoints)\n- `/api/v1/leaderboard` (3 endpoints)\n- `/api/v1/scholarships` (4 endpoints)\n- `/api/v1/stats` (3 endpoints)\n\n## Acceptance Criteria\n- [ ] Swagger UI accessible at /api-docs\n- [ ] All endpoints documented\n- [ ] Try-it-out feature working\n- [ ] Schemas validated\n- [ ] Examples provided\n- [ ] Postman collection exported\n\n## Estimated Time\n6 hours",
+          "subtasks": [
+            "Install swagger-jsdoc and swagger-ui-express",
+            "Create OpenAPI 3.0 specification file",
+            "Document user endpoints",
+            "Document NFT endpoints",
+            "Document tournament endpoints",
+            "Document leaderboard endpoints",
+            "Document scholarship endpoints",
+            "Add authentication header examples",
+            "Add error response schemas",
+            "Test all examples",
+            "Export Postman collection",
+            "Write API integration guide"
+          ]
+        },
+        {
+          "title": "Implement Comprehensive Error Handling",
+          "type": "backend",
+          "priority": "medium",
+          "labels": ["type:backend", "priority:medium", "component:api"],
+          "body": "## Objective\nImplement standardized error handling across all services.\n\n## Tasks\n- [ ] Create custom error classes\n- [ ] Implement global error handler\n- [ ] Add error logging with Winston\n- [ ] Create error response format\n- [ ] Add error monitoring (Sentry)\n- [ ] Document error codes\n- [ ] Add user-friendly error messages\n\n## Error Categories\n1. **4xx Client Errors**\n   - 400 Bad Request\n   - 401 Unauthorized\n   - 403 Forbidden\n   - 404 Not Found\n   - 422 Validation Error\n   - 429 Rate Limit Exceeded\n\n2. **5xx Server Errors**\n   - 500 Internal Server Error\n   - 502 Bad Gateway\n   - 503 Service Unavailable\n\n## Acceptance Criteria\n- [ ] All errors return standard format\n- [ ] Errors logged with context\n- [ ] Stack traces in development only\n- [ ] Sentry capturing production errors\n- [ ] Error codes documented\n\n## Estimated Time\n4 hours",
+          "subtasks": [
+            "Create custom error classes (AppError, ValidationError, etc)",
+            "Implement global error middleware",
+            "Set up Winston logger with transports",
+            "Integrate Sentry SDK",
+            "Add error handler to all routes",
+            "Create error code documentation",
+            "Test error scenarios",
+            "Add user-friendly messages"
+          ]
+        },
+        {
+          "title": "Implement Advanced Caching Strategy",
+          "type": "backend",
+          "priority": "medium",
+          "labels": ["type:backend", "priority:medium", "component:optimization"],
+          "body": "## Objective\nOptimize API performance with advanced caching strategies.\n\n## Current Status\n✅ Basic Redis caching implemented (1-hour TTL)\n\n## Enhancements Needed\n- [ ] Implement cache-aside pattern\n- [ ] Add cache warming for hot data\n- [ ] Implement cache invalidation strategy\n- [ ] Add ETag support for conditional requests\n- [ ] Implement query result caching\n- [ ] Add cache hit/miss metrics\n- [ ] Optimize cache key structure\n- [ ] Implement cache compression\n\n## Cache Layers\n1. **API Response Cache** (Redis)\n   - Leaderboard: 5 minutes\n   - User profile: 10 minutes\n   - NFT metadata: 1 hour\n   - Statistics: 15 minutes\n\n2. **Database Query Cache** (Redis)\n   - Frequently accessed queries\n   - Aggregations and analytics\n\n3. **HTTP Cache Headers**\n   - ETag for unchanged resources\n   - Cache-Control for static data\n\n## Acceptance Criteria\n- [ ] Cache hit rate > 70%\n- [ ] Response time improved by 50%\n- [ ] Cache metrics dashboard created\n- [ ] Automatic invalidation working\n\n## Estimated Time\n6 hours",
+          "subtasks": [
+            "Implement cache-aside pattern wrapper",
+            "Create cache warming script for top queries",
+            "Implement smart cache invalidation",
+            "Add ETag generation middleware",
+            "Implement Redis query result caching",
+            "Add cache metrics collection",
+            "Optimize cache key naming convention",
+            "Implement cache compression for large payloads",
+            "Create cache monitoring dashboard",
+            "Test cache performance improvements"
+          ]
+        },
+        {
+          "title": "Implement Rate Limiting and DDoS Protection",
+          "type": "backend",
+          "priority": "high",
+          "labels": ["type:backend", "priority:high", "component:security"],
+          "body": "## Objective\nProtect API from abuse and DDoS attacks with rate limiting.\n\n## Tasks\n- [ ] Implement IP-based rate limiting\n- [ ] Implement user-based rate limiting\n- [ ] Add endpoint-specific limits\n- [ ] Implement sliding window algorithm\n- [ ] Add rate limit headers\n- [ ] Create rate limit bypass for admins\n- [ ] Set up CloudFlare DDoS protection\n- [ ] Add bot detection\n\n## Rate Limits\n- **Public endpoints**: 100 requests/15min per IP\n- **Authenticated endpoints**: 1000 requests/hour per user\n- **Write operations**: 50 requests/hour per user\n- **Sensitive endpoints** (login, register): 5 requests/15min per IP\n\n## Acceptance Criteria\n- [ ] Rate limits enforced on all endpoints\n- [ ] Proper HTTP headers returned\n- [ ] Redis-backed rate limiting\n- [ ] Admin bypass working\n- [ ] CloudFlare configured\n\n## Estimated Time\n4 hours",
+          "subtasks": [
+            "Install express-rate-limit",
+            "Implement Redis store for rate limiting",
+            "Configure IP-based limits",
+            "Configure user-based limits",
+            "Add endpoint-specific limits",
+            "Implement rate limit headers",
+            "Add admin bypass middleware",
+            "Set up CloudFlare account",
+            "Enable CloudFlare DDoS protection",
+            "Test rate limiting scenarios"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Phase 3: Mainnet Launch - Preparation",
+      "priority": "medium",
+      "issues": [
+        {
+          "title": "Prepare Tokenomics and Distribution Strategy",
+          "type": "backend",
+          "priority": "medium",
+          "labels": ["type:backend", "priority:medium", "component:tokenomics"],
+          "body": "## Objective\nFinalize token distribution strategy and vesting schedules.\n\n## CIV Token Distribution\n- Total Supply: 1,000,000,000 CIV\n- Distribution:\n  - 30% - Play-to-Earn rewards (300M)\n  - 20% - Staking rewards (200M)\n  - 20% - Team and development (200M) - 2 year vesting\n  - 15% - Community and marketing (150M)\n  - 10% - Initial liquidity (100M)\n  - 5% - Scholarships (50M)\n\n## Tasks\n- [ ] Create vesting smart contract for team tokens\n- [ ] Set up multi-sig wallet for treasury\n- [ ] Create token release schedule\n- [ ] Prepare liquidity provision plan\n- [ ] Design play-to-earn reward algorithm\n- [ ] Calculate staking reward pool sustainability\n- [ ] Create token burn mechanism (optional)\n\n## Acceptance Criteria\n- [ ] Vesting contract deployed and tested\n- [ ] Multi-sig wallet configured (3/5 signers)\n- [ ] Release schedule documented\n- [ ] DEX liquidity plan ready\n- [ ] Reward distribution automated\n\n## Estimated Time\n8 hours",
+          "subtasks": []
+        },
+        {
+          "title": "Prepare Initial DEX Offering (IDO) Launch",
+          "type": "backend",
+          "priority": "medium",
+          "labels": ["type:backend", "priority:medium", "component:tokenomics"],
+          "body": "## Objective\nPrepare and execute Initial DEX Offering on Uniswap.\n\n## Tasks\n- [ ] Choose IDO platform (Uniswap v3, Camelot, etc)\n- [ ] Determine initial price and liquidity amount\n- [ ] Create liquidity pool\n- [ ] Set up liquidity lock\n- [ ] Prepare marketing materials\n- [ ] Create token sale contract\n- [ ] Set up whitelist for early supporters\n- [ ] Plan token distribution event\n\n## IDO Details\n- Platform: Uniswap V3 on Ethereum\n- Initial Liquidity: 100M CIV + 50 ETH\n- Initial Price: $0.001 per CIV\n- Liquidity Lock: 2 years\n\n## Acceptance Criteria\n- [ ] Liquidity pool created\n- [ ] Liquidity locked for 2 years\n- [ ] Trading enabled\n- [ ] Price discovery mechanism working\n\n## Estimated Time\n6 hours",
+          "subtasks": []
+        },
+        {
+          "title": "NFT Minting Event Preparation",
+          "type": "frontend",
+          "priority": "medium",
+          "labels": ["type:frontend", "priority:medium", "component:nft"],
+          "body": "## Objective\nPrepare NFT minting events for Leaders, Land, and Commanders.\n\n## NFT Collections\n1. **Leaders** (10,000 supply)\n   - Mint price: 0.1 ETH\n   - Whitelist: 1,000 spots\n   - Public sale: 9,000 NFTs\n\n2. **Land** (27,000 supply)\n   - Mint price: 0.05 ETH\n   - Different rarities based on resources\n\n3. **Commanders** (50,000 supply)\n   - Mint price: 0.02 ETH\n   - Leveling system integrated\n\n## Tasks\n- [ ] Design NFT artwork (hire artist)\n- [ ] Upload metadata to IPFS\n- [ ] Create minting smart contracts\n- [ ] Build minting website\n- [ ] Set up whitelist system\n- [ ] Test minting flow\n- [ ] Prepare marketing campaign\n\n## Acceptance Criteria\n- [ ] All artwork finalized\n- [ ] Metadata on IPFS\n- [ ] Minting contracts tested\n- [ ] Website live and tested\n- [ ] Whitelist system working\n\n## Estimated Time\n40 hours (2 weeks)",
+          "subtasks": []
+        }
+      ]
+    }
+  ]
+}
